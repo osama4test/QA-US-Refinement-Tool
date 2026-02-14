@@ -1,0 +1,19 @@
+
+=== Gaps Identified ===
+- Clarify if user actions like navigating between ACT shortcuts are supported offline.
+- Specify behavior if master data becomes outdated or corrupted in offline mode.
+- Confirm if read-only access to ACT shortcut information is acceptable offline.
+- Define timeout or sync strategy once the app returns online after offline viewing.
+- Clarify error handling if cached data is missing or partially loaded offline.
+- State if full content (e.g., images, attachments) related to ACT shortcuts should be available offline.
+- Specify whether validation messages shown offline must persist until connectivity is restored.
+
+=== Questions to Ask the PO ===
+- Should the user be able to initiate edits or only view data offline, given updating is excluded?
+- Is there a preferred method or visual style for the offline mode banner?
+- Are there any performance expectations for loading ACT shortcut info from cache offline?
+- Should any analytics or usage tracking be triggered when user accesses ACT shortcuts offline?
+- What are the exact required fields subject to validation in offline mode?
+- Should users be warned of potential data staleness when working offline with cached data?
+
+✅ Refinement analysis saved.

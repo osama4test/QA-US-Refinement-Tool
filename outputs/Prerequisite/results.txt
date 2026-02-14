@@ -1,0 +1,88 @@
+
+=== Gaps Identified ===
+- Confirmation that the offline data is consistent with the last successfully loaded online data.
+- Details on how the user is notified if the ACT Shortcut master data is outdated or invalid during offline mode.
+- Clarification on the behavior if the user tries to access an ACT Shortcut that was not loaded before going offline.
+- Specification on what happens when the app transitions from offline to online mode (e.g., data refresh or sync notification).
+- Performance benchmarks or expected load times for displaying ACT Shortcut information in offline mode.
+- Security acceptance criteria regarding data storage and access in offline mode.
+
+=== Questions to Ask the PO ===
+- Should the offline mode support viewing all previously loaded ACT Shortcuts or only the last selected one?
+- Is there a limit to how much ACT Shortcut master data should be cached locally for offline access?
+- Are there any security restrictions or encryption requirements for storing master data locally for offline use?
+- What should be the user experience if the user tries to update or interact with the form fields offline, given that form updating is out of scope?
+- Is the offline mode banner required throughout the entire offline session, or only when viewing the ACT Shortcut information?
+- Should the validation messages differ in any way in offline mode compared to online mode?
+- Are any error messages or troubleshooting instructions required if offline access to the ACT Shortcut data fails?
+- Is there any logging or analytics required for offline usage of ACT Shortcut information?
+
+=== Test Cases ===
+
+TC_001 - Verify ACT Shortcut Information is displayed correctly in offline mode [Functional]
+   Login to the app in online mode and ensure ACT Shortcut master data is downloaded.
+   Switch the device to offline mode.
+   Open the app and navigate to the ACT Shortcut Information screen.
+   Select a previously loaded ACT Shortcut.
+Expected Result: The Event information for the selected ACT Shortcut and the Legacy Form under it are displayed correctly.
+Priority: High
+Automation Candidate: True
+
+TC_002 - Validation messages are shown correctly in offline mode for required fields [Validation]
+   Go offline after successfully loading ACT Shortcut master data online.
+   Access the ACT Shortcut information and Legacy Form.
+   Leave required fields empty and attempt to trigger validation (if possible).
+Expected Result: Validation messages appear at the bottom of each required field, both in the event information card and the Legacy Form.
+Priority: High
+Automation Candidate: True
+
+TC_003 - Offline mode banner is displayed when app is offline [Functional]
+   Go offline after logging into the app online and loading ACT Shortcut master data.
+   Navigate to ACT Shortcut Information screen.
+Expected Result: A visible offline mode banner is displayed to indicate the app is currently offline.
+Priority: Medium
+Automation Candidate: True
+
+TC_004 - Verify user cannot update or save form in offline mode [Negative]
+   Go offline after loading data online.
+   Open ACT Shortcut Information and try to update any form field or save the form.
+Expected Result: No updates are allowed or saved as per scope. The app indicates that updating forms is disabled offline, or no action occurs.
+Priority: High
+Automation Candidate: False
+
+TC_005 - Verify app behavior when no ACT Shortcut master data was loaded prior to offline mode [Error Handling]
+   Clear app data or launch app without loading ACT Shortcut master data.
+   Switch to offline mode.
+   Attempt to access ACT Shortcut Information.
+Expected Result: Appropriate error or empty state message is shown indicating ACT Shortcut data is unavailable offline.
+Priority: High
+Automation Candidate: False
+
+TC_006 - Verify no UI/UX enhancements appear for this user story scope [Functional]
+   Access ACT Shortcut Information offline mode.
+   Check visual elements against previous version or design specs.
+Expected Result: No UI/UX changes or enhancements are applied as per acceptance criteria.
+Priority: Low
+Automation Candidate: False
+
+TC_007 - Verify correct loading and caching of ACT Shortcut master data after online login [Integration]
+   Login online and ensure all ACT Shortcut master data is downloaded.
+   Identify location or cache where data is stored.
+   Restart the app in offline mode.
+   Verify cached data matches expected master data.
+   Open ACT Shortcut info and the data is available offline.
+Expected Result: Master data is fully cached and accessible offline as expected.
+Priority: High
+Automation Candidate: False
+
+TC_008 - Verify security of cached data in offline mode [Security]
+   Login and cache ACT Shortcut data.
+   Inspect device storage for caching mechanism.
+   Verify data security and encryption standards implemented for offline data.
+   Attempt unauthorized access to cached data.
+Expected Result: Data is securely stored and protected with encryption or equivalent security measures, preventing unauthorized access.
+Priority: High
+Automation Candidate: False
+
+Manual Execution Time: 240 minutes
+Automation Development Time: 360 minutes
