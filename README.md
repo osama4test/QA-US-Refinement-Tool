@@ -86,7 +86,7 @@ You will be prompted:
 
 Enter Azure DevOps work item URL:
 
-aste your work item URL in this format:
+Paste your work item URL in this format:
 
 https://dev.azure.com/{org}/{project}/_workitems/edit/{id}
 
